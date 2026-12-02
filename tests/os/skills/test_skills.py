@@ -67,7 +67,7 @@ def test_skill_catalog_health_reports_all_builtin_skills(monkeypatch, tmp_path):
     assert {Path(item["path"]).parent.name for item in health["invalid"]} == {
         "exam_qa", "process_engineering",
     }
-    assert all("name harus lowercase kebab-case" in item["error"] for item in health["invalid"])
+    assert all("harus sama dengan folder" in item["error"] for item in health["invalid"])
 
 
 def test_skill_install_supports_bounded_text_resources(tmp_path):

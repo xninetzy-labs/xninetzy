@@ -22,6 +22,12 @@ jobs:
         run: uv sync --all-extras
       - name: Ruff
         run: uv run ruff check .
+      - name: Install ffmpeg for media renderer tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
       - name: Pytest (tools and critical execution contracts)
         env:
           AUTO_MEMORY_ENABLED: 'false'

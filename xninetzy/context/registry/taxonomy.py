@@ -101,6 +101,7 @@ _LEGACY_GROUP_TO_CANONICAL: dict[str, str] = {
     "security": "security",
     "web": "browser",
     "doc": "files",
+    "document_studio": "artifacts",
     "learning": "learning",
     "memory_lifecycle": "memory",
     "core": "routing",

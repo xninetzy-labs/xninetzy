@@ -42,7 +42,7 @@ jobs:
           tests/core/test_secret_redaction.py tests/architecture/test_minimal_dependencies.py
           tests/skills/test_context_budget.py
           tests/governance/test_prompt_contract.py tests/governance/test_skill_frontmatter.py
-          tests/os/skills/test_skills.py tests/workflow tests/os/graph tests/os/hitl tests/os/backup
+          tests/os/skills/test_skills.py tests/os/security tests/workflow tests/os/graph tests/os/hitl tests/os/backup
           tests/os/knowledge/test_embedding_dimensions.py tests/media/video/test_storage_roundtrip.py
           tests/test_routing_taxonomy.py tests/architecture/test_container_deployment.py
           tests/interfaces/test_execution_boundary.py tests/interfaces/test_transport_authority.py

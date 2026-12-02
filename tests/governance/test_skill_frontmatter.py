@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
 import yaml
 
 from xninetzy.skills.registry import (
@@ -13,10 +12,6 @@ from xninetzy.skills.registry import (
 )
 
 ROOT = builtin_skill_dir()
-LEGACY_SKILL_MIRRORS = {
-    "exam_qa": "exam-qa",
-    "process_engineering": "process-engineering",
-}
 
 
 def _iter_skill_files() -> list[Path]:
@@ -36,8 +31,6 @@ def test_skill_catalog_yaml_parses() -> None:
 def test_canonical_skill_catalog_validates() -> None:
     broken: dict[str, str] = {}
     for sm in _iter_skill_files():
-        if sm.parent.name in LEGACY_SKILL_MIRRORS:
-            continue
         try:
             parse_skill_markdown(sm.read_text(encoding="utf-8"), path=sm, source="builtin")
         except (OSError, UnicodeError, SkillValidationError) as exc:
@@ -45,24 +38,9 @@ def test_canonical_skill_catalog_validates() -> None:
     assert not broken, f"Invalid canonical skill definitions: {broken}"
 
 
-@pytest.mark.parametrize("legacy,canonical", LEGACY_SKILL_MIRRORS.items())
-def test_legacy_underscore_mirrors_are_rejected_with_canonical_replacements(
-    legacy: str, canonical: str,
-) -> None:
-    legacy_path = ROOT / legacy / "SKILL.md"
-    legacy_text = legacy_path.read_text(encoding="utf-8")
-    with pytest.raises(
-        SkillValidationError,
-        match="name harus lowercase kebab-case|harus sama dengan folder",
-    ):
-        parse_skill_markdown(legacy_text, path=legacy_path, source="builtin")
-    canonical_path = ROOT / canonical / "SKILL.md"
-    definition, _ = parse_skill_markdown(
-        canonical_path.read_text(encoding="utf-8"), path=canonical_path, source="builtin"
-    )
-    frontmatter = yaml.safe_load(FRONTMATTER_PATTERN.match(legacy_text).group(1))
-    assert frontmatter["name"].replace("_", "-") == definition.name
-    assert frontmatter["description"] == definition.description
+def test_legacy_underscore_mirrors_are_removed() -> None:
+    for name in ("exam_qa", "process_engineering"):
+        assert not (ROOT / name).exists(), f"legacy mirror reintroduced: {name}"
 
 
 def test_frontmatter_pattern_requires_trailing_newline() -> None:

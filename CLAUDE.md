@@ -28,7 +28,7 @@ Resolve every path through `xninetzy.core.config.expand_path`. Defaults: `DATA_D
 
 # 5. Skills
 
-Each skill is `.agents/skills/<name>/SKILL.md` with YAML frontmatter as the first line, closed by `---` (never `...`). Every top-level skill validates except the legacy mirrors `exam_qa` and `process_engineering`, which `scripts/install_skills.py` does not link. Install new skills through `skill_validate` → `skill_install`; link them into harnesses with `scripts/install_skills.py` (`XNINETZY_SKILL_INSTALL_TARGETS=opencode,claude,codex`). Frontmatter is tested by `tests/governance/test_skill_frontmatter.py`; recovery steps are in `docs/runbooks/skill-repair.md`.
+Each skill is `.agents/skills/<name>/SKILL.md` with YAML frontmatter as the first line, closed by `---` (never `...`). Every top-level skill validates and the folder name must equal the frontmatter `name`. Install new skills through `skill_validate` → `skill_install`; link them into harnesses with `scripts/install_skills.py` (`XNINETZY_SKILL_INSTALL_TARGETS=opencode,claude,codex`). Frontmatter is tested by `tests/governance/test_skill_frontmatter.py`; recovery steps are in `docs/runbooks/skill-repair.md`.
 
 Token budget (client skill listings truncate past about 1% of context):
 

@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from xninetzy.skills.prompting import build_relevant_skill_context
 from xninetzy.skills.registry import (
     SkillValidationError,
@@ -63,11 +61,8 @@ def test_skill_catalog_health_reports_all_builtin_skills(monkeypatch, tmp_path):
     monkeypatch.setattr("xninetzy.skills.registry.user_skill_dir", lambda: tmp_path)
     health = skill_catalog_health()
     assert health["valid_count"] >= 20
-    assert health["invalid_count"] == 2
-    assert {Path(item["path"]).parent.name for item in health["invalid"]} == {
-        "exam_qa", "process_engineering",
-    }
-    assert all("harus sama dengan folder" in item["error"] for item in health["invalid"])
+    assert health["invalid_count"] == 0
+    assert health["invalid"] == []
 
 
 def test_skill_install_supports_bounded_text_resources(tmp_path):
